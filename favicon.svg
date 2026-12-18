@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="전국 바다낚시·금지구역 지도">
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9e0ee"/>
+      <stop offset="1" stop-color="#a9cde2"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#f6f1e6"/>
+    <path d="M0 45c7-5.5 13-5.5 20 0s13 5.5 20 0 13-5.5 24 0v19H0z" fill="url(#s)"/>
+    <path d="M0 53c7-5.5 13-5.5 20 0s13 5.5 20 0 13-5.5 24 0v11H0z" fill="#0a6b7c" opacity=".18"/>
+    <g transform="translate(31 26) scale(3.5)">
+      <path d="M0,-5.4C3.1,-5.4 5.3,-3 5.3,-0.3 5.3,3.2 1.9,5.7 0,7.3 -1.9,5.7 -5.3,3.2 -5.3,-0.3 -5.3,-3 -3.1,-5.4 0,-5.4Z" fill="#0a6b7c"/>
+      <circle cx="0" cy="-0.9" r="1.4" fill="#f6f1e6"/>
+    </g>
+    <circle cx="49" cy="14" r="5.2" fill="none" stroke="#b3121c" stroke-width="2.6" opacity=".9"/>
+    <line x1="45.4" y1="17.6" x2="52.6" y2="10.4" stroke="#b3121c" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+  </g>
+</svg>

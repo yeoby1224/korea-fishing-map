@@ -4,7 +4,7 @@
 한 장의 해도에서 찾아보는 정적 웹사이트입니다. 서버·데이터베이스·외부 스크립트가 필요 없어
 무료 정적 호스팅에 그대로 올리면 바로 동작합니다.
 
-**현재 배포 주소:** https://yeoby1224.github.io/korea-fishing-map (GitHub Pages, 공개 상태)
+**현재 배포 주소:** https://fishing.yeobylab.com (GitHub Pages, 공개 상태)
 
 ## 들어 있는 파일
 
@@ -38,16 +38,16 @@
 ## 배포한 뒤 한 가지만 손보면 좋습니다
 
 `index.html`의 `<head>`에서 아래 세 줄이 실제 주소로 되어 있으면 공유 카드와 검색 결과가 더 정확해집니다.
-(현재 파일은 `https://yeoby1224.github.io/korea-fishing-map/` 기준으로 맞춰 두었습니다. 주소를 바꾸면 이 세 줄도 같이 바꾸세요.)
+(현재 파일은 `https://fishing.yeobylab.com/` 기준으로 맞춰 두었습니다. 주소를 바꾸면 이 세 줄도 같이 바꾸세요.)
 (상대 경로 `./`, `og-image.png`로도 동작하지만, 일부 메신저는 절대 주소만 읽습니다.)
 
 ```html
-<link rel="canonical" href="https://yeoby1224.github.io/korea-fishing-map/">
-<meta property="og:image" content="https://yeoby1224.github.io/korea-fishing-map/og-image.png">
-<meta name="twitter:image" content="https://yeoby1224.github.io/korea-fishing-map/og-image.png">
+<link rel="canonical" href="https://fishing.yeobylab.com/">
+<meta property="og:image" content="https://fishing.yeobylab.com/og-image.png">
+<meta name="twitter:image" content="https://fishing.yeobylab.com/og-image.png">
 ```
 
-다른 호스팅으로 옮길 때는 `https://yeoby1224.github.io/korea-fishing-map` 부분만 새 주소로 바꾸면 됩니다.
+다른 호스팅으로 옮길 때는 `https://fishing.yeobylab.com` 부분만 새 주소로 바꾸면 됩니다.
 
 ## 방문자의 기록
 

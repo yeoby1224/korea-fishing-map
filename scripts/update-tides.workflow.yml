@@ -1,0 +1,63 @@
+# ⚠️ 이 파일은 템플릿입니다 — GitHub App 에 workflows 권한이 없어 .github/workflows/ 는 직접 푸시하지 못했습니다.
+#    GitHub 웹에서 .github/workflows/update-tides.yml 로 새 파일을 만들어 이 내용을 그대로 붙여 넣으면 됩니다.
+name: update-tides
+
+# 국립해양조사원 조석예보(고·저조) → data/tides.json 매일 갱신
+#   · 매일 00:30 KST (UTC 15:30) + 손으로 돌리기(workflow_dispatch)
+#   · 저장소 Secrets 에 DATA_GO_KR_KEY 가 아직 없으면 조용히 건너뜁니다(실패 아님).
+#     키를 등록하는 즉시 다음 실행부터 data/tides.json 이 status:"ok" 로 채워집니다.
+on:
+  schedule:
+    - cron: '30 15 * * *'   # 00:30 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tides
+  cancel-in-progress: false
+
+jobs:
+  tides:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check DATA_GO_KR_KEY secret
+        id: key
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          if [ -n "$DATA_GO_KR_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "DATA_GO_KR_KEY secret 있음 — 조석예보를 받습니다."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::DATA_GO_KR_KEY secret 이 아직 없어 건너뜁니다. data/tides.json 은 awaiting_key 상태를 유지합니다."
+          fi
+
+      - name: Fetch tide forecast (KHOA)
+        if: steps.key.outputs.present == 'true'
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 scripts/fetch_tides.py
+
+      - name: Commit data/tides.json
+        if: steps.key.outputs.present == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tides.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋하지 않습니다."
+          else
+            git commit -m "조석예보 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+            git push
+          fi

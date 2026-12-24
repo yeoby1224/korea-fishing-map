@@ -101,7 +101,7 @@
   .dday .txt b{color:var(--ink)}
 
   /* ── sticky filters ── */
-  .sticky{position:sticky;top:0;z-index:30;background:var(--paper);padding:10px 0 8px;margin-top:12px;
+  .sticky{position:sticky;top:var(--tabh,56px);z-index:30;background:var(--paper);padding:10px 0 8px;margin-top:12px;
     border-bottom:1px solid transparent}
   .sticky.stuck{border-bottom-color:var(--line2);box-shadow:0 8px 18px -18px rgba(0,0,0,.6)}
   .searchrow{position:relative}
@@ -493,11 +493,113 @@
   .minimap .mmdot{fill:var(--mmc,var(--fish));stroke:var(--card);stroke-width:.18}
   .mmnote{margin:6px 0 0;font-size:10.5px;color:var(--muted);line-height:1.45;letter-spacing:-.01em}
   .noscript{margin:16px auto;max-width:720px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.6}
+  /* ── 상단 화면 탭 (지도 / 물때·날씨) ── */
+  .tabbar{position:sticky;top:0;z-index:42;background:var(--paper);padding:6px 0 5px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--sh)}
+  .tabbtn{appearance:none;font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink2);background:transparent;border:0;border-radius:9px;padding:8px 6px;min-height:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;touch-action:manipulation}
+  .tabbtn .ti{font-size:15px;line-height:1}
+  .tabbtn[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(13,35,49,.12), 0 5px 12px -8px rgba(13,35,49,.55)}
+  .tabbtn:focus-visible{outline:2px solid var(--fish);outline-offset:1px}
+  @media (prefers-color-scheme:dark){ .tabbtn[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--line)} }
+  .tabpanel[hidden]{display:none}
+
+  /* ── 물때·날씨 탭 ── */
+  .twhead{padding:12px 0 0}
+  .twhead h2{font-family:"Do Hyeon",Pretendard,sans-serif;font-weight:400;font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+  .twhead h2 .f{color:var(--fish)}
+  .twhead p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+  .twcard{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh);padding:12px;margin-top:10px}
+  .twcard h3{font-family:"Do Hyeon",Pretendard,sans-serif;font-weight:400;font-size:15px;margin:0 0 8px;letter-spacing:.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .twcard h3 .n{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11px;color:var(--muted);letter-spacing:.06em;font-weight:400}
+  .twsearchrow{position:relative}
+  #twQ{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 118px 10px 32px;outline:none}
+  #twQ::placeholder{color:var(--muted)}
+  #twQ::-webkit-search-cancel-button,#twQ::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  #twQ:focus{border-color:var(--ink2)}
+  .twsearchrow .ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+  .twgeo{position:absolute;right:5px;top:50%;transform:translateY(-50%);font:inherit;font-size:11.5px;font-weight:800;color:var(--fish);background:var(--paper2);border:1px solid var(--line);border-radius:7px;padding:6px 8px;cursor:pointer;white-space:nowrap}
+  .twgeo:active{background:var(--line2)}
+  .twgeo.busy{opacity:.55}
+  .twchiprow{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+  .twchiprow::-webkit-scrollbar{display:none}
+  .twchip{flex:0 0 auto;font:inherit;font-size:12px;font-weight:700;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+  .twchip[aria-pressed="true"]{background:var(--fish);border-color:var(--fish);color:#fff}
+  @media (prefers-color-scheme:dark){ .twchip[aria-pressed="true"]{color:#06131a} }
+  .twports .twchip{font-size:12.5px}
+  .twsub{margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
+  .twsub b{color:var(--ink2)}
+  .twday{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:3px;margin-top:2px}
+  .twday button{appearance:none;font:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink2);background:transparent;border:0;border-radius:8px;padding:8px 6px;cursor:pointer;min-height:36px}
+  .twday button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  @media (prefers-color-scheme:dark){ .twday button[aria-pressed="true"]{color:#0a1116} }
+  .twhero{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .twhero .ic{font-size:42px;line-height:1;flex:0 0 auto}
+  .twhero .tt{flex:1;min-width:0}
+  .twhero .tx{font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .twhero .tdeg{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:38px;font-weight:700;line-height:1;letter-spacing:-.01em}
+  .twhero .tdeg small{font-size:17px;font-weight:700;color:var(--muted);margin-left:1px}
+  .twhero .trng{font-size:12px;color:var(--ink2);margin-top:3px;font-weight:600}
+  .twhero .trng b{color:var(--ink)}
+  .twmetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+  .twmet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}
+  .twmet .k{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;display:flex;align-items:center;gap:4px}
+  .twmet .v{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:2px;line-height:1.25}
+  .twmet .v small{font-size:11px;font-weight:700;color:var(--ink2);margin-left:2px}
+  .twmet .s{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .twarrow{display:inline-block;font-size:14px;line-height:1;vertical-align:-2px;color:var(--fish);margin-right:2px}
+  .twstripwrap{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+  .twstrip{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .twstrip::-webkit-scrollbar{display:none}
+  .twcell{flex:0 0 66px;padding:7px 2px 8px;text-align:center;border-right:1px solid var(--line2)}
+  .twcell:last-child{border-right:0}
+  .twcell.now{background:color-mix(in srgb,var(--fish) 11%,transparent)}
+  @supports not (background:color-mix(in srgb,red 5%,white)){ .twcell.now{background:var(--line2)} }
+  .twcell .h{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:.03em}
+  .twcell .i{font-size:17px;line-height:1.25}
+  .twcell .t{font-size:12.5px;font-weight:800}
+  .twcell .w{font-size:10.5px;color:var(--ink2);white-space:nowrap}
+  .twcell .wv{font-size:10.5px;color:var(--fish);white-space:nowrap;font-weight:700}
+  .twstripnote{margin:6px 2px 0;font-size:10px;color:var(--muted);line-height:1.5}
+  .twsrc{margin:12px 2px 0;font-size:10.5px;color:var(--muted);line-height:1.6}
+  .twsrc b{color:var(--ink2);font-weight:700}
+  .twmsg{padding:16px 8px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--muted)}
+  .twmsg button{margin-top:8px;font:inherit;font-size:12px;font-weight:800;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+  .twawait{display:flex;flex-direction:column;gap:3px}
+  .twawait b{font-size:12.5px;color:var(--ink);font-weight:800}
+  .twawait span{font-size:11.5px;line-height:1.55}
+  .twtiderow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .twtag{display:inline-flex;align-items:baseline;gap:4px;font-size:11.5px;font-weight:800;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
+  .twtag em{font-style:normal;font-weight:700;color:var(--muted);font-size:10.5px}
+  .twtag.hi{color:var(--now);border-color:var(--now)}
+  .twtag.lo{color:var(--fish);border-color:var(--fish)}
+  .twevlist{display:flex;flex-direction:column;gap:4px}
+  .twev{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  .twev .mk{font-size:11px;font-weight:800;width:16px;text-align:center}
+  .twev.H .mk{color:var(--now)} .twev.L .mk{color:var(--fish)}
+  .twev .lab{font-weight:800}
+  .twev .tm{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:16px;font-weight:700;letter-spacing:.02em;margin-left:auto}
+  .twev .cm{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:12px;color:var(--ink2);min-width:52px;text-align:right}
+  .twcurve{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:4px 4px 0}
+  .twcurve svg{display:block;width:100%;height:88px}
+  .twcurve .cvline{fill:none;stroke:var(--fish);stroke-width:1.6;vector-effect:non-scaling-stroke}
+  .twcurve .cvarea{fill:var(--fish);fill-opacity:.1;stroke:none}
+  .twcurve .cvgrid{stroke:var(--line);stroke-width:.7;vector-effect:non-scaling-stroke}
+  .twcurve .cvptH{fill:var(--now)} .twcurve .cvptL{fill:var(--fish)}
+  .twcurve .cvtx{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:8.5px;fill:var(--ink2);font-weight:700}
 </style>
 </head>
 <body>
 <noscript><p class="noscript">이 지도는 브라우저에서 자바스크립트로 그려집니다. 자바스크립트를 켜면 전국 연안 1,435곳(낚시 포인트 110곳 · 낚시금지·출입통제 290곳 · 2027년 예정 1,029곳)을 볼 수 있습니다.</p></noscript>
 <div class="page">
+
+  <nav class="tabbar" id="tabbar" aria-label="화면 전환">
+    <div class="tabs" role="tablist" aria-label="지도 / 물때·날씨">
+      <button class="tabbtn" id="tabMap" type="button" role="tab" aria-selected="true" aria-controls="panelMap"><span class="ti" aria-hidden="true">🗺️</span>지도</button>
+      <button class="tabbtn" id="tabTide" type="button" role="tab" aria-selected="false" aria-controls="panelTide" tabindex="-1"><span class="ti" aria-hidden="true">🌊</span>물때·날씨</button>
+    </div>
+  </nav>
+
+  <div class="tabpanel" id="panelMap" role="tabpanel" aria-labelledby="tabMap">
 
   <header class="hero">
     <div class="herotop">
@@ -626,6 +728,43 @@
       <li>현장 안내판과 관할 기관 고시가 이 지도보다 우선합니다. 이 지도는 참고용이며 법적 판단의 근거가 되지 않습니다.</li>
     </ul>
     <p class="nofoot">즐겨찾기 · 출조 날짜와 조과 · 메모는 이 브라우저에 저장됩니다. 위 ‘내 기록’에서 백업 파일로 내보내거나 다시 불러올 수 있습니다.</p>
+  </section>
+
+  </div>
+
+  <section class="tabpanel" id="panelTide" role="tabpanel" aria-labelledby="tabTide" hidden aria-label="물때·날씨">
+    <header class="twhead">
+      <h2>오늘의 <span class="f">물때</span>·<span class="f">날씨</span></h2>
+      <p>전국 주요 항구의 기온·바람·파고와 만조·간조를 오늘·내일 기준으로 보여 줍니다.</p>
+    </header>
+
+    <section class="twcard" aria-label="항구 선택">
+      <h3>항구 고르기 <span class="n" id="twPortN"></span></h3>
+      <div class="twsearchrow">
+        <span class="ico" aria-hidden="true">⌕</span>
+        <input id="twQ" type="search" autocomplete="off" placeholder="항구 검색 (예: 속초)" aria-label="항구 이름·지역 검색">
+        <button class="twgeo" id="twGeo" type="button" aria-label="내 위치에서 가장 가까운 항구 찾기">📍 내 위치 근처</button>
+      </div>
+      <div class="twchiprow" id="twSeaChips" role="group" aria-label="바다"></div>
+      <div class="twchiprow twports" id="twPortChips" role="group" aria-label="항구"></div>
+      <p class="twsub" id="twSelInfo"></p>
+    </section>
+
+    <section class="twcard" aria-label="날씨">
+      <h3 id="twWxH">날씨 <span class="n">오늘·내일</span></h3>
+      <div class="twday" role="group" aria-label="날짜">
+        <button type="button" id="twDay0" aria-pressed="true">오늘</button>
+        <button type="button" id="twDay1" aria-pressed="false">내일</button>
+      </div>
+      <div id="twWx"></div>
+    </section>
+
+    <section class="twcard" id="twTideCard" aria-label="물때">
+      <h3>물때 <span class="n" id="twTideN">만조 ▲ · 간조 ▼</span></h3>
+      <div id="twTide"></div>
+    </section>
+
+    <p class="twsrc">기상·해양 예보: <b>Open-Meteo</b> (기온·바람·파고) · 조석예보: <b>국립해양조사원 공공데이터포털 (출처표시)</b><br>예보는 참고용입니다. 바다에 들어갈 때는 현지 안내와 기상 특보를 함께 확인하세요.</p>
   </section>
 </div>
 
@@ -1522,7 +1661,8 @@ var LNG0 = 124.6, LNG1 = 131.94, LAT0 = 38.56, LAT1 = 33.04;
 var KM_LAT = 111.32, KM_LNG = 111.32 * Math.cos(((LAT0 + LAT1) / 2) * Math.PI / 180);
 var KK = 0.84460779;
 var OXp = 0.1345, OYp = 0.0;
-var ZMAX = 24;   /* 최대 확대 24× (1× 해도 폭 560 → 화면 23.3 단위 ≈ 30km 창) */
+var ZMAX = 36;   /* 최대 확대 36× (1× 해도 폭 560 → 화면 15.6 단위 ≈ 20km 창).
+                    지명 글자·핀은 화면 기준 px로 고정(U(px), --k=1/z)돼 24×를 넘어도 24×와 같은 크기로 그려집니다. */
 /* VIEW.asp = 지도 상자의 세로/가로 비율. 1×는 “가로를 꽉 채우는 창”이고,
    상자가 해도보다 짧으므로 모바일에서는 창(window)이 되고, VIEW.fit(전체)까지 축소할 수 있습니다. */
 var VIEW = { asp: MAPH / MAPW, fit: 1 };
@@ -2373,7 +2513,11 @@ document.getElementById("favBtn") && document.getElementById("favBtn").addEventL
 /* sticky 그림자 */
 var sticky = document.getElementById("sticky");
 window.addEventListener("scroll", function(){
-  sticky.classList.toggle("stuck", sticky.getBoundingClientRect().top <= 0 && window.scrollY > 60);
+  var pmap = document.getElementById("panelMap");
+  if(pmap && pmap.hidden){ sticky.classList.remove("stuck"); return; }
+  var tb = document.getElementById("tabbar");
+  var th = tb ? tb.getBoundingClientRect().height : 0;
+  sticky.classList.toggle("stuck", sticky.getBoundingClientRect().top <= th + 0.5 && window.scrollY > 60);
 }, { passive:true });
 
 /* 어종·월 옵션 */
@@ -2544,6 +2688,557 @@ function initMine(){
   renderMine();
 }
 
+/* =========================================================
+   상단 탭 (지도 / 물때·날씨) 과 물때·날씨 탭
+   · 지도 탭: 기존 화면 그대로 (탭을 오갈 때 지도 크기·지명만 다시 그림)
+   · 물때·날씨 탭: Open-Meteo 기상·해양 예보(브라우저 직접 호출, 25분 캐시)
+                   + data/tides.json (국립해양조사원 조석예보 — 키 등록 전에는 준비 중 안내)
+   ========================================================= */
+var TW = { ports: null, byCode: {}, tides: null, code: "", sea: "전체", day: 0, q: "",
+           tab: "map", wx: null, seq: 0, geoMsg: "" };
+var TW_TTL = 25 * 60 * 1000;      /* Open-Meteo 캐시 25분 */
+var TW_SEAS = ["전체", "동해", "서해", "남해", "제주"];
+
+function twSyncTabH() {
+  var tb = document.getElementById("tabbar");
+  if (!tb) return;
+  var h = Math.round(tb.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty("--tabh", h + "px");
+}
+function refreshMapSize() {
+  if (!mapOn) return;
+  updateBox(); applyView(); buildLabels();
+}
+function setTab(t, init) {
+  t = (t === "tide") ? "tide" : "map";
+  TW.tab = t;
+  if (!init) wr("tw.tab", t);
+  var bm = document.getElementById("tabMap"), bt = document.getElementById("tabTide");
+  var pm = document.getElementById("panelMap"), pt = document.getElementById("panelTide");
+  if (bm) { bm.setAttribute("aria-selected", t === "map" ? "true" : "false"); bm.tabIndex = (t === "map") ? 0 : -1; }
+  if (bt) { bt.setAttribute("aria-selected", t === "tide" ? "true" : "false"); bt.tabIndex = (t === "tide") ? 0 : -1; }
+  if (pm) pm.hidden = (t !== "map");
+  if (pt) pt.hidden = (t !== "tide");
+  if (t === "map") {
+    if (!init) { refreshMapSize(); setTimeout(refreshMapSize, 90); }
+  } else if (TW.ports) {
+    renderTwSelInfo(); renderTwWxHead(); renderTwTide();
+    if (!TW.wx || (Date.now() - TW.wx.at) > TW_TTL) loadTwWeather(false);
+  }
+}
+function initTabs() {
+  var bm = document.getElementById("tabMap"), bt = document.getElementById("tabTide");
+  if (bm) bm.addEventListener("click", function () { setTab("map"); });
+  if (bt) bt.addEventListener("click", function () { setTab("tide"); });
+  var tabs = document.querySelector(".tabs");
+  if (tabs) tabs.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    var next = TW.tab === "map" ? "tide" : "map";
+    setTab(next);
+    var nb = document.getElementById(next === "map" ? "tabMap" : "tabTide");
+    if (nb) nb.focus();
+  });
+  var saved = rd("tw.tab");
+  setTab(saved === "tide" ? "tide" : "map", true);
+  twSyncTabH();
+  if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("resize", twSyncTabH);
+  setTimeout(twSyncTabH, 350);
+}
+
+/* ---------- 날짜·시간 (한국 시간 고정) ---------- */
+function kstDateStr(offsetDays) {
+  var d = new Date(Date.now() + 9 * 3600 * 1000 + (offsetDays || 0) * 86400000);
+  return d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2);
+}
+function kstHourNow() {
+  return new Date(Date.now() + 9 * 3600 * 1000).getUTCHours();
+}
+function fmtMD(dateStr) {
+  var a = String(dateStr || "").split("-");
+  if (a.length !== 3) return dateStr || "";
+  var d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2]));
+  var wd = ["일", "월", "화", "수", "목", "금", "토"][d.getUTCDay()];
+  return (+a[1]) + "." + (+a[2]) + " (" + wd + ")";
+}
+
+/* ---------- 날씨 코드(Open-Meteo WMO) · 바람 ---------- */
+var WMO = {
+  0: ["☀️", "맑음"], 1: ["🌤️", "대체로 맑음"], 2: ["⛅", "구름 조금"], 3: ["☁️", "흐림"],
+  45: ["🌫️", "안개"], 48: ["🌫️", "안개"],
+  51: ["🌦️", "약한 이슬비"], 53: ["🌦️", "이슬비"], 55: ["🌧️", "짙은 이슬비"],
+  56: ["🌧️", "어는 이슬비"], 57: ["🌧️", "어는 이슬비"],
+  61: ["🌦️", "약한 비"], 63: ["🌧️", "비"], 65: ["🌧️", "강한 비"],
+  66: ["🌧️", "어는 비"], 67: ["🌧️", "어는 비"],
+  71: ["🌨️", "약한 눈"], 73: ["❄️", "눈"], 75: ["❄️", "많은 눈"], 77: ["❄️", "눈날림"],
+  80: ["🌦️", "약한 소나기"], 81: ["🌧️", "소나기"], 82: ["⛈️", "강한 소나기"],
+  85: ["🌨️", "소낙눈"], 86: ["🌨️", "많은 소낙눈"],
+  95: ["⛈️", "뇌우"], 96: ["⛈️", "우박 동반 뇌우"], 99: ["⛈️", "강한 우박 뇌우"]
+};
+function wmo(code) { return WMO[code] || ["🌥️", "구름"]; }
+var DIRS_KO = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"];
+var DIRS_EN = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+function windInfo(deg) {
+  if (deg == null || !isFinite(deg)) return null;
+  var i = Math.round((((deg % 360) + 360) % 360) / 45) % 8;
+  return { ko: DIRS_KO[i], en: DIRS_EN[i], deg: deg };
+}
+function ms(kmh) { return (kmh == null || !isFinite(kmh)) ? null : kmh / 3.6; }   /* Open-Meteo 기본 km/h → m/s */
+function fmt1(v) { return (v == null || !isFinite(v)) ? "-" : (Math.round(v * 10) / 10).toFixed(1); }
+
+/* ---------- Open-Meteo 호출·캐시 ---------- */
+function twCacheKey(code) { return "tw.wx:" + code; }
+function twCacheGet(code) {
+  var raw = rd(twCacheKey(code));
+  if (!raw) return null;
+  try {
+    var o = JSON.parse(raw);
+    if (!o || typeof o.at !== "number" || !o.fc || !o.mr) return null;
+    if (Date.now() - o.at > TW_TTL) return null;
+    return o;
+  } catch (e) { return null; }
+}
+function twCacheSet(code, data) { wr(twCacheKey(code), JSON.stringify(data)); }
+function fetchJsonTw(url) {
+  return fetch(url, { cache: "no-store" }).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  });
+}
+function twUrls(p) {
+  var lat = p.lat.toFixed(4), lon = p.lon.toFixed(4);
+  return {
+    fc: "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+        "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability" +
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
+        "&timezone=Asia%2FSeoul&forecast_days=3",
+    mr: "https://marine-api.open-meteo.com/v1/marine?latitude=" + lat + "&longitude=" + lon +
+        "&hourly=wave_height,wave_period,swell_wave_height&daily=wave_height_max&timezone=Asia%2FSeoul&forecast_days=3"
+  };
+}
+function slimmerFc(fc) {
+  var h = fc.hourly || {}, d = fc.daily || {};
+  return {
+    hourly: {
+      time: h.time || [], temperature_2m: h.temperature_2m || [], weather_code: h.weather_code || [],
+      wind_speed_10m: h.wind_speed_10m || [], wind_direction_10m: h.wind_direction_10m || [],
+      precipitation_probability: h.precipitation_probability || []
+    },
+    daily: {
+      time: d.time || [], weather_code: d.weather_code || [], temperature_2m_max: d.temperature_2m_max || [],
+      temperature_2m_min: d.temperature_2m_min || [], precipitation_probability_max: d.precipitation_probability_max || [],
+      sunrise: d.sunrise || [], sunset: d.sunset || []
+    }
+  };
+}
+function slimmerMr(mr) {
+  var h = mr.hourly || {}, d = mr.daily || {};
+  return {
+    hourly: { time: h.time || [], wave_height: h.wave_height || [], wave_period: h.wave_period || [], swell_wave_height: h.swell_wave_height || [] },
+    daily: { time: d.time || [], wave_height_max: d.wave_height_max || [] }
+  };
+}
+function twDayIdx(times, dateStr) {
+  if (!times) return -1;
+  for (var i = 0; i < times.length; i++) { if (String(times[i]).indexOf(dateStr) === 0) return i; }
+  return -1;
+}
+function twHourIdx(times, dateStr, hour) {
+  var hm = ("0" + hour).slice(-2) + ":00";
+  for (var i = 0; i < times.length; i++) { if (String(times[i]).indexOf(dateStr + "T" + hm) === 0) return i; }
+  return -1;
+}
+
+/* ---------- 항구 고르기 ---------- */
+function twPortList() {
+  var out = [], q = (TW.q || "").trim().toLowerCase();
+  (TW.ports || []).forEach(function (p) {
+    if (TW.sea !== "전체" && p.sea !== TW.sea) return;
+    if (q) {
+      var hay = (p.name + " " + p.prov + " " + p.sea + " " + p.code).toLowerCase();
+      if (hay.indexOf(q) < 0) return;
+    }
+    out.push(p);
+  });
+  return out;
+}
+function renderTwSeaChips() {
+  var host = document.getElementById("twSeaChips");
+  if (!host) return;
+  host.innerHTML = TW_SEAS.map(function (s) {
+    return '<button class="twchip" type="button" data-sea="' + esc(s) + '" aria-pressed="' + (TW.sea === s ? "true" : "false") + '">' + esc(s) + '</button>';
+  }).join("");
+  Array.prototype.forEach.call(host.querySelectorAll(".twchip"), function (b) {
+    b.addEventListener("click", function () {
+      TW.sea = b.getAttribute("data-sea");
+      renderTwSeaChips();
+      var list = twPortList();
+      var inList = list.some(function (p) { return p.code === TW.code; });
+      renderTwPortChips();
+      if (!inList && list.length) selectTwPort(list[0].code);
+    });
+  });
+}
+function renderTwPortChips() {
+  var host = document.getElementById("twPortChips");
+  if (!host) return;
+  var list = twPortList();
+  var n = document.getElementById("twPortN");
+  if (n) n.textContent = list.length + "곳";
+  if (!list.length) {
+    host.innerHTML = '<span class="twsub" style="margin:4px 2px">검색 결과가 없습니다. 다른 이름으로 찾아보세요.</span>';
+    return;
+  }
+  host.innerHTML = list.map(function (p) {
+    return '<button class="twchip" type="button" data-code="' + esc(p.code) + '" aria-pressed="' + (p.code === TW.code ? "true" : "false") + '">' + esc(p.name) + '</button>';
+  }).join("");
+  Array.prototype.forEach.call(host.querySelectorAll(".twchip"), function (b) {
+    b.addEventListener("click", function () { selectTwPort(b.getAttribute("data-code")); });
+  });
+  var cur = host.querySelector('.twchip[aria-pressed="true"]');
+  if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }
+}
+function renderTwSelInfo() {
+  var el = document.getElementById("twSelInfo");
+  if (!el) return;
+  var p = TW.byCode[TW.code];
+  if (!p) { el.textContent = ""; return; }
+  el.innerHTML = "기준 항구 <b>" + esc(p.name) + "</b> · " + esc(p.prov) + " · " + esc(p.sea) +
+    " · <span style=\"font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em\">" + esc(p.code) + "</span>" +
+    (TW.geoMsg ? " · " + esc(TW.geoMsg) : "");
+}
+function renderTwWxHead() {
+  var p = TW.byCode[TW.code];
+  var h = document.getElementById("twWxH");
+  if (h) h.innerHTML = (p ? esc(p.name) + " 날씨 " : "날씨 ") + '<span class="n">오늘·내일</span>';
+  var n = document.getElementById("twTideN");
+  if (n) n.textContent = p ? (p.name + " · 만조 ▲ · 간조 ▼") : "만조 ▲ · 간조 ▼";
+}
+function selectTwPort(code) {
+  if (!TW.byCode[code]) return;
+  if (TW.code === code && TW.wx) { renderTwPortChips(); return; }
+  TW.code = code;
+  wr("tw.port", code);
+  renderTwPortChips();
+  renderTwSelInfo();
+  renderTwWxHead();
+  loadTwWeather(false);
+}
+function twLocate() {
+  var btn = document.getElementById("twGeo");
+  if (typeof navigator === "undefined" || !navigator.geolocation) {
+    TW.geoMsg = "이 브라우저에서는 위치를 쓸 수 없습니다";
+    renderTwSelInfo();
+    return;
+  }
+  if (btn) { btn.classList.add("busy"); btn.disabled = true; }
+  try {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (btn) { btn.classList.remove("busy"); btn.disabled = false; }
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      var best = null, bd = 1e9;
+      (TW.ports || []).forEach(function (p) {
+        var d = kmDist(lat, lng, p.lat, p.lon);
+        if (d < bd) { bd = d; best = p; }
+      });
+      if (!best) { TW.geoMsg = "가까운 항구를 찾지 못했습니다"; renderTwSelInfo(); return; }
+      TW.geoMsg = "내 위치에서 약 " + fmtKm(bd) + " · 가장 가까운 항구";
+      TW.sea = best.sea;
+      TW.q = "";
+      var qi2 = document.getElementById("twQ");
+      if (qi2) qi2.value = "";
+      renderTwSeaChips();
+      selectTwPort(best.code);
+      renderTwPortChips();
+      renderTwSelInfo();
+    }, function (err) {
+      if (btn) { btn.classList.remove("busy"); btn.disabled = false; }
+      TW.geoMsg = (err && err.code === 1) ? "위치 권한이 꺼져 있습니다" : "위치를 확인하지 못했습니다";
+      renderTwSelInfo();
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  } catch (e) {
+    if (btn) { btn.classList.remove("busy"); btn.disabled = false; }
+    TW.geoMsg = "위치를 확인하지 못했습니다";
+    renderTwSelInfo();
+  }
+}
+
+/* ---------- 날씨 불러오기·그리기 ---------- */
+function loadTwWeather(force) {
+  var p = TW.byCode[TW.code];
+  if (!p) return;
+  var seq = ++TW.seq;
+  TW.wx = null;
+  var cached = force ? null : twCacheGet(p.code);
+  if (cached) {
+    TW.wx = { at: cached.at, fc: cached.fc, mr: cached.mr };
+    renderTwWx(); renderTwTide();
+    return;
+  }
+  var host = document.getElementById("twWx");
+  if (host) host.innerHTML = '<p class="twmsg" role="status">기상·해양 예보를 불러오는 중…</p>';
+  renderTwTide();
+  var u = twUrls(p);
+  Promise.all([fetchJsonTw(u.fc), fetchJsonTw(u.mr)]).then(function (res) {
+    if (seq !== TW.seq) return;
+    TW.wx = { at: Date.now(), fc: slimmerFc(res[0]), mr: slimmerMr(res[1]) };
+    twCacheSet(p.code, TW.wx);
+    renderTwWx(); renderTwTide();
+  }).catch(function (err) {
+    if (seq !== TW.seq) return;
+    TW.wx = null;
+    renderTwWxErr(String((err && err.message) || err || "네트워크"));
+  });
+}
+function renderTwWxErr(msg) {
+  var host = document.getElementById("twWx");
+  if (!host) return;
+  host.innerHTML = '<div class="twmsg">기상·해양 예보를 불러오지 못했습니다.<br>(' + esc(msg) + ')<br><button type="button" id="twRetry">다시 시도</button></div>';
+  var b = document.getElementById("twRetry");
+  if (b) b.addEventListener("click", function () { loadTwWeather(true); });
+}
+function renderTwDayBtns() {
+  var b0 = document.getElementById("twDay0"), b1 = document.getElementById("twDay1");
+  if (b0) b0.textContent = "오늘 " + fmtMD(kstDateStr(0));
+  if (b1) b1.textContent = "내일 " + fmtMD(kstDateStr(1));
+  if (b0) b0.setAttribute("aria-pressed", TW.day === 0 ? "true" : "false");
+  if (b1) b1.setAttribute("aria-pressed", TW.day === 1 ? "true" : "false");
+}
+function renderTwWx() {
+  var host = document.getElementById("twWx");
+  if (!host) return;
+  var c = TW.wx;
+  if (!c) return;
+  renderTwDayBtns();
+  var fc = c.fc, mr = c.mr;
+  var dateStr = kstDateStr(TW.day);
+  var di = twDayIdx(fc.daily.time, dateStr);
+  if (di < 0) { host.innerHTML = '<p class="twmsg">이 날짜의 예보가 없습니다.</p>'; return; }
+  var mi = twDayIdx(mr.daily.time, dateStr);
+  var wi = wmo(fc.daily.weather_code[di]);
+  var tmax = fc.daily.temperature_2m_max[di], tmin = fc.daily.temperature_2m_min[di];
+  var pp = fc.daily.precipitation_probability_max[di];
+  var hNow = TW.day === 0 ? kstHourNow() : 12;
+  var hi = twHourIdx(fc.hourly.time, dateStr, hNow);
+  var mhi = twHourIdx(mr.hourly.time, dateStr, hNow);
+  var curT = hi >= 0 ? fc.hourly.temperature_2m[hi] : null;
+  var wind = hi >= 0 ? ms(fc.hourly.wind_speed_10m[hi]) : null;
+  var windDeg = hi >= 0 ? fc.hourly.wind_direction_10m[hi] : null;
+  var pNow = hi >= 0 ? fc.hourly.precipitation_probability[hi] : null;
+  var wave = mhi >= 0 ? mr.hourly.wave_height[mhi] : null;
+  var wper = mhi >= 0 ? mr.hourly.wave_period[mhi] : null;
+  var swell = mhi >= 0 ? mr.hourly.swell_wave_height[mhi] : null;
+  var wmax = mi >= 0 ? mr.daily.wave_height_max[mi] : null;
+  var sr = fc.daily.sunrise[di] || "", ss = fc.daily.sunset[di] || "";
+  var srT = sr.length >= 16 ? sr.slice(11, 16) : "-";
+  var ssT = ss.length >= 16 ? ss.slice(11, 16) : "-";
+  var dir = windInfo(windDeg);
+  var arrow = "";
+  if (dir) arrow = '<span class="twarrow" aria-hidden="true" style="transform:rotate(' + Math.round(dir.deg + 180) + 'deg)">↑</span>';
+
+  var html = "";
+  html += '<div class="twhero">' +
+    '<span class="ic" aria-hidden="true">' + wi[0] + '</span>' +
+    '<div class="tt">' +
+      '<div class="tx">' + esc(wi[1]) + ' · ' + (TW.day === 0 ? "지금" : "낮 12시") + '</div>' +
+      '<div class="tdeg" id="twTemp">' + fmt1(curT) + '<small>°C</small></div>' +
+      '<div class="trng">최고 <b>' + fmt1(tmax) + '°</b> · 최저 <b>' + fmt1(tmin) + '°</b></div>' +
+    '</div>' +
+  '</div>';
+
+  html += '<div class="twmetrics">' +
+    '<div class="twmet" id="twPrecip"><div class="k">💧 강수확률</div><div class="v">' + (pp == null ? "-" : Math.round(pp) + '<small>%</small>') + '</div>' +
+      '<div class="s">' + (TW.day === 0 ? "지금 " + (pNow == null ? "-" : Math.round(pNow) + "%") + " · " : "") + "그날 최대</div></div>" +
+    '<div class="twmet" id="twWind"><div class="k">🌬️ 바람</div><div class="v">' + arrow + fmt1(wind) + '<small>m/s</small></div>' +
+      '<div class="s">' + (dir ? esc(dir.ko) + "풍 (" + dir.en + ") · " + Math.round(dir.deg) + "°" : "-") + '</div></div>' +
+    '<div class="twmet" id="twWave"><div class="k">🌊 파고</div><div class="v">' + fmt1(wave) + '<small>m</small></div>' +
+      '<div class="s">파주기 ' + fmt1(wper) + '초 · 너울 ' + fmt1(swell) + 'm · 최대 ' + fmt1(wmax) + 'm</div></div>' +
+    '<div class="twmet" id="twSun"><div class="k">🌅 일출·일몰</div><div class="v">' + esc(srT) + ' / ' + esc(ssT) + '</div>' +
+      '<div class="s">일출 / 일몰 (한국 시간)</div></div>' +
+  '</div>';
+
+  var hours = [0, 3, 6, 9, 12, 15, 18, 21], nowH = kstHourNow(), cells = "";
+  for (var k = 0; k < hours.length; k++) {
+    var hh = hours[k];
+    var fi = twHourIdx(fc.hourly.time, dateStr, hh);
+    if (fi < 0) continue;
+    var mi2 = twHourIdx(mr.hourly.time, dateStr, hh);
+    var w2 = wmo(fc.hourly.weather_code[fi]);
+    var ws2 = ms(fc.hourly.wind_speed_10m[fi]);
+    var wd2 = windInfo(fc.hourly.wind_direction_10m[fi]);
+    var wv = mi2 >= 0 ? mr.hourly.wave_height[mi2] : null;
+    var isNow = (TW.day === 0 && nowH >= hh && nowH < hh + 3);
+    cells += '<div class="twcell' + (isNow ? " now" : "") + '">' +
+      '<div class="h">' + ("0" + hh).slice(-2) + '시</div>' +
+      '<div class="i" aria-hidden="true">' + w2[0] + '</div>' +
+      '<div class="t">' + fmt1(fc.hourly.temperature_2m[fi]) + '°</div>' +
+      '<div class="w">' + (wd2 ? wd2.en + " " : "") + fmt1(ws2) + '</div>' +
+      '<div class="wv">〜' + (wv == null ? "-" : fmt1(wv)) + 'm</div>' +
+    '</div>';
+  }
+  html += '<div class="twstripwrap"><div class="twstrip" role="list" aria-label="3시간 간격 예보">' + cells + '</div></div>';
+  html += '<p class="twstripnote">3시간 간격 · 위에서부터 시각 · 날씨 · 기온 · 바람(방위 m/s) · 파고(m). 옅은 칸은 지금 시간대입니다. 바람은 km/h를 3.6으로 나눠 m/s로 바꿨습니다.</p>';
+  host.innerHTML = html;
+}
+
+/* ---------- 물때 (조석예보) ---------- */
+function twTideFor(code, dateStr) {
+  var t = TW.tides;
+  if (!t || t.status !== "ok" || !t.harbors) return null;
+  var h = t.harbors[code];
+  if (!h || !h.days) return null;
+  return h.days[dateStr] || null;
+}
+function tideNextInfo(ev, dateStr) {
+  if (dateStr !== kstDateStr(0)) return null;
+  var now = new Date(Date.now() + 9 * 3600 * 1000);
+  var nowMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+  for (var i = 0; i < ev.length; i++) {
+    var p = String(ev[i].t).split(":");
+    var m = (+p[0]) * 60 + (+p[1]);
+    if (m > nowMin) { var d = m - nowMin; return { h: Math.floor(d / 60), m: d % 60, ev: ev[i] }; }
+  }
+  return { none: true };
+}
+function tideCurveSVG(ev) {
+  if (!ev || ev.length < 2) return "";
+  var pts = [];
+  for (var i = 0; i < ev.length; i++) {
+    var a = String(ev[i].t).split(":");
+    pts.push({ m: (+a[0]) * 60 + (+a[1]), c: ev[i].cm, k: ev[i].k, t: ev[i].t });
+  }
+  pts.sort(function (x, y) { return x.m - y.m; });
+  var lo = 1e9, hi = -1e9;
+  pts.forEach(function (p) { if (p.c < lo) lo = p.c; if (p.c > hi) hi = p.c; });
+  var span = Math.max(10, hi - lo);
+  function X(m) { return 10 + m / 1440 * 280; }
+  function Y(c) { return 60 - (c - lo) / span * 38; }
+  function level(m) {
+    if (m <= pts[0].m) return pts[0].c;
+    if (m >= pts[pts.length - 1].m) return pts[pts.length - 1].c;
+    for (var j = 0; j < pts.length - 1; j++) {
+      var p0 = pts[j], p1 = pts[j + 1];
+      if (m >= p0.m && m <= p1.m) {
+        var tt = (m - p0.m) / Math.max(1, p1.m - p0.m);
+        var cs = (1 - Math.cos(Math.PI * tt)) / 2;
+        return p0.c + (p1.c - p0.c) * cs;
+      }
+    }
+    return pts[pts.length - 1].c;
+  }
+  var d = "", area = "";
+  for (var m2 = 0; m2 <= 1440; m2 += 10) {
+    var x = X(m2).toFixed(1), y = Y(level(m2)).toFixed(1);
+    d += (d ? "L" : "M") + x + "," + y;
+    area += (area ? "L" : "M") + x + "," + y;
+  }
+  area += "L" + X(1440).toFixed(1) + ",66L" + X(0).toFixed(1) + ",66Z";
+  var marks = "";
+  for (var k = 0; k < pts.length; k++) {
+    var p = pts[k];
+    var tx = X(p.m).toFixed(1), cy = Y(p.c).toFixed(1);
+    var ty = (p.k === "H" ? (Y(p.c) - 5) : (Y(p.c) + 10)).toFixed(1);
+    marks += '<circle class="cvpt' + esc(p.k) + '" cx="' + tx + '" cy="' + cy + '" r="2.4"/>' +
+      '<text class="cvtx" x="' + tx + '" y="' + ty + '" text-anchor="middle">' + esc(p.t) + '</text>';
+  }
+  var grid = '<line class="cvgrid" x1="10" y1="66" x2="290" y2="66"/><line class="cvgrid" x1="10" y1="18" x2="290" y2="18"/>';
+  return '<div class="twcurve"><svg viewBox="0 0 300 76" role="img" aria-label="하루 조위 곡선(예측)">' + grid +
+    '<path class="cvarea" d="' + area + '"/><path class="cvline" d="' + d + '"/>' + marks + '</svg></div>';
+}
+function renderTwTide() {
+  var host = document.getElementById("twTide");
+  if (!host) return;
+  var p = TW.byCode[TW.code];
+  if (!p) { host.innerHTML = ""; return; }
+  var dateStr = kstDateStr(TW.day);
+  var day = twTideFor(TW.code, dateStr);
+  var t = TW.tides;
+  if (!day || !day.events || !day.events.length) {
+    var awaiting = (!t || t.status !== "ok");
+    host.innerHTML = '<div class="callout soon twawait" id="twAwait">' +
+      '<b>공식 물때표(국립해양조사원) 연동 준비 중</b>' +
+      '<span>인증키 등록 즉시 오늘·내일 만조/간조 시각표가 자동으로 표시됩니다.</span>' +
+      (awaiting ? '' : '<span>이 항구·날짜의 조석예보 자료가 아직 없습니다.</span>') +
+      '</div>';
+    return;
+  }
+  var ev = day.events, rows = "";
+  for (var i = 0; i < ev.length; i++) {
+    var e = ev[i], isH = (e.k === "H");
+    rows += '<div class="twev ' + (isH ? "H" : "L") + '"><span class="mk" aria-hidden="true">' + (isH ? "▲" : "▼") + '</span>' +
+      '<span class="lab">' + (isH ? "만조" : "간조") + '</span><span class="tm">' + esc(e.t) + '</span>' +
+      '<span class="cm">' + Math.round(e.cm) + ' cm</span></div>';
+  }
+  var tags = "";
+  if (day.range != null) tags += '<span class="twtag"><em>조차</em>' + Math.round(day.range) + ' cm</span>';
+  if (day.springNeap) tags += '<span class="twtag"><em>조차 기준</em>' + esc(day.springNeap) + '</span>';
+  var nx = tideNextInfo(ev, dateStr);
+  if (nx && !nx.none && nx.ev) {
+    tags += '<span class="twtag ' + (nx.ev.k === "H" ? "hi" : "lo") + '"><em>다음 ' + (nx.ev.k === "H" ? "만조" : "간조") + '까지</em>' +
+      (nx.h ? nx.h + "시간 " : "") + nx.m + '분</span>';
+  }
+  host.innerHTML = '<div class="twtiderow">' + tags + '</div>' +
+    '<div class="twevlist">' + rows + '</div>' + tideCurveSVG(ev) +
+    '<p class="twstripnote">조차 = 그날 가장 높은 만조 − 가장 낮은 간조. 사리·보통·조금은 이 지점 연중 조차의 25·75 백분위 기준입니다(지역마다 7물때/8물때 셈이 달라 시각과 조차로 안내).</p>' +
+    '<p class="twstripnote">출처: 국립해양조사원 공공데이터포털 (출처표시) · 조석예보(고·저조) · 예측값이라 바람·기압에 따라 실제 조위가 다를 수 있습니다.</p>';
+}
+
+/* ---------- 탭 초기화 ---------- */
+function initTideWeather() {
+  var qi = document.getElementById("twQ"), qt = null;
+  if (qi) {
+    qi.addEventListener("input", function () {
+      clearTimeout(qt);
+      qt = setTimeout(function () { TW.q = qi.value; renderTwPortChips(); }, 140);
+    });
+    qi.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        var list = twPortList();
+        if (list.length) { e.preventDefault(); selectTwPort(list[0].code); qi.blur(); }
+      }
+    });
+  }
+  var geo = document.getElementById("twGeo");
+  if (geo) geo.addEventListener("click", twLocate);
+  var d0 = document.getElementById("twDay0"), d1 = document.getElementById("twDay1");
+  if (d0) d0.addEventListener("click", function () { TW.day = 0; renderTwDayBtns(); renderTwWx(); renderTwTide(); });
+  if (d1) d1.addEventListener("click", function () { TW.day = 1; renderTwDayBtns(); renderTwWx(); renderTwTide(); });
+  renderTwDayBtns();
+
+  fetch("data/ports.json", { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (doc) {
+    TW.ports = doc.ports || [];
+    TW.byCode = {};
+    TW.ports.forEach(function (p) { TW.byCode[p.code] = p; });
+    var saved = rd("tw.port");
+    if (saved && TW.byCode[saved]) TW.code = saved;
+    else if (doc["default"] && TW.byCode[doc["default"]]) TW.code = doc["default"];
+    else if (TW.ports[0]) TW.code = TW.ports[0].code;
+    renderTwSeaChips();
+    renderTwPortChips();
+    renderTwSelInfo();
+    renderTwWxHead();
+    renderTwTide();
+    if (TW.tab === "tide") loadTwWeather(false);
+  }).catch(function () {
+    var host = document.getElementById("twPortChips");
+    if (host) host.innerHTML = '<span class="twsub" style="margin:4px 2px">항구 목록을 불러오지 못했습니다. 잠시 뒤 화면을 새로 열어 주세요.</span>';
+  });
+
+  fetch("data/tides.json", { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (doc) {
+    TW.tides = doc;
+    renderTwTide();
+  }).catch(function () {
+    TW.tides = null;
+    renderTwTide();
+  });
+}
+
 /* 시작 */
 renderStats();
 renderDday();
@@ -2552,6 +3247,8 @@ renderLegend();
 apply();
 initMine();
 initMap();
+initTabs();
+initTideWeather();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad62d7cf5d28423f8c151fdaa9807cce"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

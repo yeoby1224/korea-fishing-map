@@ -1,8 +1,8 @@
-# 전국 바다낚시·금지구역 지도 — 웹 배포용 패키지
+# 전국 바다낚시·금지구역 지도 — 웹 (fishing.yeobylab.com)
 
 전국 연안 **1,435곳**(낚시 포인트 110 · 낚시금지 169 · 출입통제 121 · 2027년 어항구역 금지예정 1,029 · 확인 필요 6)을
-한 장의 해도에서 찾아보는 정적 웹사이트입니다. 서버·데이터베이스·외부 스크립트가 필요 없어
-무료 정적 호스팅에 그대로 올리면 바로 동작합니다.
+한 장의 해도에서 찾아보는 정적 웹사이트입니다. 위쪽 탭에서 **🗺️ 지도** 와 **🌊 물때·날씨** 를 오갈 수 있습니다.
+서버·데이터베이스·외부 스크립트 없이 무료 정적 호스팅(GitHub Pages)에 그대로 올려 동작합니다.
 
 **현재 배포 주소:** https://fishing.yeobylab.com (GitHub Pages, 공개 상태)
 
@@ -10,55 +10,104 @@
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 사이트 전체(HTML·CSS·JS·데이터 포함, 1.5MB). 외부 CDN·폰트·API 호출 없음 |
-| `favicon.svg` | 브라우저 탭 아이콘 |
-| `apple-touch-icon.png` | 홈 화면에 추가할 때 쓰는 180×180 아이콘 |
-| `og-image.png` | 카카오톡·SNS 공유 카드 이미지(1200×630) |
-| `README.md` | 이 설명 |
+| `index.html` | 사이트 전체(HTML·CSS·JS·지도 데이터 포함, 약 1.6MB). 외부 CDN·폰트 없음. ‘물때·날씨’ 탭을 열 때만 Open‑Meteo 예보를 브라우저에서 직접 부르고, 같은 도메인의 `data/*.json`을 읽습니다 |
+| `data/ports.json` | 조석예보 예보지점 목록 86곳 — 이름·바다(동해/서해/남해/제주)·시도·위경도·**검증된 KHOA `obsCode`**·조차 25/75 백분위 |
+| `data/tides.json` | 오늘·내일·모레 만조·간조 시각표. 인증키 등록 전에는 `status: "awaiting_key"` (값을 지어내지 않음) |
+| `scripts/fetch_tides.py` | 국립해양조사원 조석예보(고·저조) 수집 → `data/tides.json` |
+| `.github/workflows/update-tides.yml` | 매일 00:30(KST) `data/tides.json` 자동 갱신 + 수동 실행(`workflow_dispatch`). 키가 없으면 조용히 건너뜀 |
+| `favicon.svg` · `apple-touch-icon.png` · `og-image.png` | 아이콘·공유 카드 이미지 |
+| `privacy.html` | 개인정보처리방침 |
+| `CNAME` | 커스텀 도메인 `fishing.yeobylab.com` |
+
+## 🗺️ 지도 탭
+
+- 해도를 두 손가락으로 **최대 36×**까지 확대합니다(1× 해도 폭 560 단위 → 36×에서 약 20km 창).
+- **지명 글자와 핀 크기는 배율과 무관하게 화면 기준 크기로 고정**됩니다(`U(px)`와 `--k = 1/z`).
+  24×를 넘어 36×가 되어도 시·도·시·군·구·항구/포인트 이름은 24×와 같은 px(16~19px)로 그려집니다 —
+  글자는 커지지 않고 지도만 더 가까워집니다.
+- 시·도·시·군·구·레이어·어종·월 필터, 핀 상세, 출조 기록·메모(localStorage), JSON 백업 내보내기/불러오기.
+
+## 🌊 물때·날씨 탭
+
+- **항구 고르기**: 바다 칩(전체·동해·서해·남해·제주), 이름/지역 검색, `📍 내 위치 근처`(가장 가까운 항구 자동 선택).
+  마지막으로 본 항구와 탭은 `localStorage`(`tw.port`, `tw.tab`)에 기억합니다.
+- **기상·해양 예보 (Open‑Meteo, API 키 없음)** — 브라우저가 직접 호출하고 25분 캐시(`tw.wx:<obsCode>`):
+  - `https://api.open-meteo.com/v1/forecast` — 기온, 날씨 코드, 풍속(기본 **km/h → ÷3.6으로 m/s**), 풍향, 강수확률, 일출·일몰
+  - `https://marine-api.open-meteo.com/v1/marine` — 파고, 파주기, 너울, 일 최대 파고
+  - 오늘/내일 전환, 현재(또는 낮 12시) 기온·최고/최저, 강수확률, 바람(m/s·풍향), 파고·파주기, 일출·일몰,
+    3시간 간격(00·03·…·21시) 미니 스트립.
+  - 출처: **기상·해양 예보: Open‑Meteo** (CC BY 4.0, https://open-meteo.com)
+- **공식 물때표 (국립해양조사원 조석예보)** — `data/tides.json` 에 실제 자료가 있으면
+  만조 ▲ / 간조 ▼ 시각·조위(cm), 조차, 사리/보통/조금(그 지점 연중 조차의 25/75 백분위 기준), 조석 곡선(SVG),
+  다음 물돌이까지 남은 시간, 출처 `국립해양조사원 공공데이터포털 (출처표시)` 를 보여 줍니다.
+  자료가 없을 때(`status: "awaiting_key"`)는 시각을 지어내지 않고
+  **“공식 물때표(국립해양조사원) 연동 준비 중 · 인증키 등록 즉시 오늘·내일 만조/간조 시각표가 자동으로 표시됩니다”** 안내만 띄웁니다.
+
+### 인증키 등록 (data.go.kr)
+
+1. 공공데이터포털에서 **「해양수산부 국립해양조사원_조석예보(고, 저조)」**(15156018) 활용신청 → 일반 인증키 발급.
+   - 활용가이드/요청 주소: `https://apis.data.go.kr/1192136/tideFcstHghLw/GetTideFcstHghLwApiService`
+   - 파라미터: `serviceKey`, `obsCode`(예: `DT_0012` 속초), `reqDate`(YYYYMMDD), `pageNo`, `numOfRows`(≤300), `type=json`
+   - 응답 항목: `obsvtrNm`, `lat`, `lot`, `predcDt`(`YYYY-MM-DD HH:MM`), `predcTdlvVl`(cm), `extrSe`(1·3=고조, 2·4=저조)
+2. GitHub 저장소 `yeoby1224/korea-fishing-map` → **Settings → Secrets and variables → Actions → New repository secret**
+   이름 `DATA_GO_KR_KEY`, 값에 발급받은 키(인코딩 키든 디코딩 키든 `fetch_tides.py`가 알아서 처리).
+3. 다음 자동 실행(매일 00:30 KST) 또는 **Actions → update-tides → Run workflow** 로 즉시 채웁니다.
+   키가 없으면 워크플로는 실패하지 않고 안내만 남기고 건너뜁니다.
+
+### data/tides.json 형식
+
+```json
+{
+  "schema": 1, "status": "ok", "updated": "2026-12-25T00:30:05+09:00",
+  "source": "국립해양조사원 조석예보(고·저조) — 공공데이터포털 (...15156018...)",
+  "license": "공공누리 제1유형(출처표시)",
+  "days": ["2026-12-25", "2026-12-26"],
+  "harbors": {
+    "DT_0012": {
+      "name": "속초",
+      "days": {
+        "2026-12-25": {
+          "events": [{"t": "03:10", "cm": 45, "k": "L"}, {"t": "09:20", "cm": 112, "k": "H"}],
+          "range": 90, "springNeap": "보통"
+        }
+      }
+    }
+  }
+}
+```
+
+- `fetch_tides.py` 는 응답의 `predcDt` **날짜**를 기준으로 나눠 담습니다. 그래서 API가 요청일을 무시하고
+  오늘 자료만 돌려주더라도 다른 날짜를 잘못 채우지 않습니다(그 날짜는 화면에 안내만 나옴).
+- `springNeap` 은 그날 조차(최고 만조 − 최저 간조)를 지점의 연중 조차 p25·p75(`data/ports.json`)와 비교해
+  `사리`(≥p75)·`조금`(≤p25)·`보통` 으로 정합니다. 지역마다 7물때/8물때 셈이 달라 전통 물때 숫자 대신 조차 기준으로 안내합니다.
+- 키를 코드·명령에 적지 않습니다. 스크립트는 환경변수 `DATA_GO_KR_KEY` 만 읽고, 키가 없거나 인증 오류면 0이 아닌 값으로 끝납니다.
+- 나중에 붙일 것: **바다낚시지수(생활해양예보지수 `fcstFishingv2`)** — 같은 키로 쓸 수 있지만 오퍼레이션 이름·파라미터를
+  data.go.kr 활용가이드에서 확인한 뒤 `scripts/fetch_tides.py` 의 `fetch_fishing_index()` 자리에 추가합니다. 추측한 이름으로 부르지 않습니다.
+
+## data/ports.json — 검증된 예보지점
+
+- 86곳(동해 27 · 서해 27 · 남해 26 · 제주 6). `obsCode`·이름·위경도는 **국립해양조사원 조석예보(고, 저조) API 응답으로 만든 공개 목록**
+  (`garsu-garsu/muldae` `src/lib/stations-index.ts`, 166곳)에서 가져왔고, 그중 41곳은 `badamyeotdo.com/about/` 의
+  관측소–예보지점 연결표와 교차 확인했습니다. 확인되지 않은 코드는 넣지 않았습니다.
+- 예: 속초 `DT_0012` · 묵호 `DT_0006` · 포항 `DT_0091` · 후포 `DT_0011` · 울산 `DT_0020` · 인천 `DT_0001` ·
+  평택 `DT_0002` · 대산 `DT_0017` · 보령 `DT_0025` · 군산 `DT_0018` · 목포 `DT_0007` · 여수 `DT_0016` ·
+  통영 `DT_0014` · 부산 `DT_0005` · 제주 `DT_0004` · 서귀포 `DT_0010` · 성산포 `DT_0022`
+- `p25`·`p75` 는 그 지점 연중 조차의 25/75 백분위(cm)입니다.
 
 ## 배포하기
 
-압축을 풀면 나오는 파일들이 **사이트 루트**가 되도록 올리면 됩니다. `index.html`이 맨 위에 있어야 합니다.
-
-**Netlify (가장 간단)**
-1. https://app.netlify.com/drop 접속 → 이 폴더를 통째로 끌어다 놓기
-2. 주소가 바로 나옵니다. 원하는 주소로 바꾸려면 Site settings → Change site name
-
-**Cloudflare Pages**
-1. Cloudflare 대시보드 → Workers & Pages → Create → Pages → Upload assets
-2. 폴더를 끌어다 놓고 Deploy. 빌드 명령은 비워 둡니다.
-
-**GitHub Pages**
-1. 저장소를 만들고 이 폴더의 파일을 올립니다(브랜치 `main`, 루트)
-2. Settings → Pages → Source: `Deploy from a branch` → `main` / `(root)` → Save
-3. 1~2분 뒤 `https://<아이디>.github.io/<저장소>/` 에서 열립니다.
-
-> 파일 이름은 그대로 두세요. `index.html`이 아니면 첫 화면이 뜨지 않습니다.
-
-## 배포한 뒤 한 가지만 손보면 좋습니다
-
-`index.html`의 `<head>`에서 아래 세 줄이 실제 주소로 되어 있으면 공유 카드와 검색 결과가 더 정확해집니다.
-(현재 파일은 `https://fishing.yeobylab.com/` 기준으로 맞춰 두었습니다. 주소를 바꾸면 이 세 줄도 같이 바꾸세요.)
-(상대 경로 `./`, `og-image.png`로도 동작하지만, 일부 메신저는 절대 주소만 읽습니다.)
-
-```html
-<link rel="canonical" href="https://fishing.yeobylab.com/">
-<meta property="og:image" content="https://fishing.yeobylab.com/og-image.png">
-<meta name="twitter:image" content="https://fishing.yeobylab.com/og-image.png">
-```
-
-다른 호스팅으로 옮길 때는 `https://fishing.yeobylab.com` 부분만 새 주소로 바꾸면 됩니다.
+이 저장소의 `main` 브랜치 루트가 곧 사이트입니다(GitHub Pages → Deploy from a branch → main / root, `CNAME` = `fishing.yeobylab.com`).
+`data/`·`scripts/`·`.github/` 폴더도 함께 올라가야 물때 자료가 동작합니다.
 
 ## 방문자의 기록
 
 즐겨찾기·출조 날짜·조과·메모는 **방문자 각자의 브라우저 localStorage**에만 저장됩니다
-(`fav:`, `visited:`, `visited_at:`, `note:`, `logs:` 접두어의 항목별 키). 서버로 보내지 않고,
-처음 방문했을 때는 아무 기록도 없는 상태로 시작합니다. 방문자는 ‘내 기록’에서 `.json` 백업 파일로
-내보내거나 다시 불러올 수 있습니다.
+(`fav:`, `visited:`, `visited_at:`, `note:`, `logs:` 접두어의 항목별 키). 물때·날씨 탭의 선택은
+`tw.tab`·`tw.port`·`tw.wx:<obsCode>`(25분 캐시) 키에만 저장됩니다. 서버로 보내지 않습니다.
+방문자는 ‘내 기록’에서 `.json` 백업 파일로 내보내거나 다시 불러올 수 있습니다.
 
-‘내 위치’는 브라우저 위치 권한을 허용했을 때만 쓰이며, 좌표를 저장하지 않습니다.
-핀을 눌렀을 때 나오는 위치 미리보기는 페이지에 들어 있는 해안선을 잘라 그린 것이라 외부 지도에
-접속하지 않습니다(‘구글 지도에서 열기’·‘카카오맵’은 눌렀을 때만 이동).
+‘내 위치’는 브라우저 위치 권한을 허용했을 때만 쓰이며, 좌표를 저장하지 않습니다(물때·날씨 탭의 `내 위치 근처` 도 같습니다).
+핀을 눌렀을 때 나오는 위치 미리보기는 페이지에 들어 있는 해안선을 잘라 그린 것이라 외부 지도에 접속하지 않습니다.
 
 ## 이 지도에 대하여
 
@@ -66,3 +115,4 @@
 실제 경계는 고시에 붙은 위치도와 현장 안내판이 기준입니다. 지도에 없다고 낚시가 허용되는 것은 아닙니다.
 주요 근거는 「낚시 관리 및 육성법」, 「어촌·어항법」 제45조 제9호(법률 제21571호), 「수산자원관리법」,
 지자체 고시·공고, 해양수산부 전국어항 현황(2026.9.1) 등이며, 항목별 출처 링크는 핀을 눌러 볼 수 있습니다.
+물때·날씨의 예보는 참고용이며, 출항·입수 판단은 현지 안내와 기상 특보를 함께 확인하세요.

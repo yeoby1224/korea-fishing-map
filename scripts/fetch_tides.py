@@ -51,7 +51,7 @@ def key_for_url(key):
     return urllib.parse.quote(key, safe='')
 
 
-def fetch_day(key_q, obs_code, ymd, timeout=25):
+def fetch_day(key_q, obs_code, ymd, timeout=10):
     """하루치(요청일) 조석예보 항목 목록을 돌려줍니다. 없으면 []."""
     # serviceKey 는 이미 인코딩/그대로 쓸 수 있게 처리했으므로 다시 인코딩하지 않고
     # 직접 붙입니다. 나머지 파라미터만 인코딩합니다.
@@ -59,7 +59,7 @@ def fetch_day(key_q, obs_code, ymd, timeout=25):
         'obsCode': obs_code,
         'reqDate': ymd,
         'pageNo': 1,
-        'numOfRows': 300,
+        'numOfRows': 20,
         'type': 'json',
     })
     url = API_BASE + '?serviceKey=' + key_q + '&' + params
@@ -82,7 +82,7 @@ def fetch_day(key_q, obs_code, ymd, timeout=25):
     if 'OpenAPI_ServiceResponse' in j:
         raise api_error_from(j, '')
 
-    resp = j.get('response') or {}
+    resp = j.get('response') if isinstance(j.get('response'), dict) else j
     head = resp.get('header') or {}
     code = str(head.get('resultCode', ''))
     if code not in ('00', '0'):
@@ -219,13 +219,27 @@ def main():
             try:
                 items = fetch_day(key_q, code, ymd)
             except ApiError as e:
-                fails += 1
-                # 인증 오류(30·31 등)는 키 문제라 계속 불러도 소용없음 → 바로 실패
-                if e.code in ('30', '31') or '인증 오류' in str(e):
-                    fatal = 'obsCode=%s ymd=%s — %s' % (code, ymd, e)
-                    break
-                print('  ! %s %s: %s' % (code, ymd, e), file=sys.stderr)
-                continue
+                # 일시적 서버/게이트웨이 오류(HTTP 5xx, 05 등)는 한 번 더 시도
+                if e.code in ('05', '04', '01') or 'HTTP 5' in str(e):
+                    time.sleep(0.8)
+                    try:
+                        items = fetch_day(key_q, code, ymd)
+                    except ApiError as e2:
+                        fails += 1
+                        print('  ! %s %s: %s' % (code, ymd, e2), file=sys.stderr)
+                        continue
+                    except Exception as e2:
+                        fails += 1
+                        print('  ! %s %s: %s' % (code, ymd, type(e2).__name__), file=sys.stderr)
+                        continue
+                else:
+                    fails += 1
+                    # 인증 오류(30·31 등)는 키 문제라 계속 불러도 소용없음 → 바로 실패
+                    if e.code in ('30', '31'):
+                        fatal = 'obsCode=%s ymd=%s — %s' % (code, ymd, e)
+                        break
+                    print('  ! %s %s: %s' % (code, ymd, e), file=sys.stderr)
+                    continue
             except Exception as e:   # 네트워크 오류 등 — 그 날짜만 건너뜀
                 fails += 1
                 print('  ! %s %s: %s' % (code, ymd, type(e).__name__), file=sys.stderr)
@@ -249,7 +263,7 @@ def main():
         if days_out:
             harbors[code] = {'name': p.get('name', ''), 'days': days_out}
         if (pi + 1) % 10 == 0:
-            print('  ... %d/%d 지점' % (pi + 1, len(ports)))
+            print('  ... %d/%d 지점 (성공 %d, 실패 %d)' % (pi + 1, len(ports), len(harbors), fails), flush=True)
 
     if fatal:
         print('인증키 오류로 중단했습니다: ' + fatal, file=sys.stderr)

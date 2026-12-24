@@ -197,7 +197,7 @@
   .dokdo .dksym{transform-origin:0 0;transform:scale(var(--k,1))}
   .dokdo circle{fill:var(--ink);fill-opacity:.55;stroke:none}
   .dokdo circle.ring{fill:none;stroke:var(--coast);stroke-width:.5;stroke-opacity:.5;vector-effect:non-scaling-stroke}
-  .dokdo text{font-family:Pretendard,sans-serif;font-size:24px;font-weight:700;fill:var(--maplab2);letter-spacing:.06em;paint-order:stroke;stroke:var(--labhalo);stroke-width:.22em;stroke-linejoin:round}
+  .dokdo text{font-family:Pretendard,sans-serif;font-size:24px;font-weight:700;fill:var(--maplab2);letter-spacing:.06em}
   .coastonly{fill:none;stroke:var(--coast);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
   .coast{fill:none;stroke:var(--coast);stroke-width:1.7;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .bathy{fill:none;stroke:var(--coast);stroke-width:.55;stroke-dasharray:2 3.4;vector-effect:non-scaling-stroke}
@@ -262,7 +262,6 @@
   .labels,.lab{pointer-events:none}
   /* 핀에 연결된 항목 라벨(낚시 포인트 이름·핀 이름)만 눌러서 상세를 엽니다 — 시·도·시·군 이름은 통과 */
   text.lab[data-id]{pointer-events:visiblePainted;cursor:pointer}
-  text.lab{paint-order:stroke;stroke:var(--labhalo);stroke-width:.22em;stroke-linejoin:round;stroke-opacity:.92}
   text.lab.reg{font-family:"Do Hyeon",Pretendard,sans-serif;fill:var(--maplab);letter-spacing:.08em}
   text.lab.reg.on{fill:var(--fish)}
   text.lab.reg2{font-family:Pretendard,-apple-system,sans-serif;font-weight:800;fill:var(--maplab2);letter-spacing:-.02em}
@@ -275,7 +274,7 @@
   .me .acc{fill:#1f6fe5;fill-opacity:.08;stroke:#1f6fe5;stroke-opacity:.34;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
   .me .halo{fill:#1f6fe5;fill-opacity:.2;transform-origin:0 0;animation:mepulse 2.6s ease-out infinite}
   .me .dot{fill:#1f6fe5;stroke:#fff;stroke-width:1.7}
-  .me .tx{font-family:Pretendard,-apple-system,sans-serif;font-size:40px;font-weight:800;fill:#1f6fe5;paint-order:stroke;stroke:#fff;stroke-width:.22em;stroke-linejoin:round;letter-spacing:-.02em}
+  .me .tx{font-family:Pretendard,-apple-system,sans-serif;font-size:40px;font-weight:800;fill:#1f6fe5;letter-spacing:-.02em}
   @keyframes mepulse{0%{transform:scale(.6);opacity:.55}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
 
   /* ── floating map controls ── */
